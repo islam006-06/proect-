@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Страхование: защита и накопление | История и современность</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #07090e;
+            color: #eef2ff;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* serif accent */
+        .serif, h1, h2, .logo, .hero-sub, .year-badge {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* header */
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(217, 180, 139, 0.25);
+            position: sticky;
+            top: 0;
+            background: rgba(7, 9, 14, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ecd9b4, #b88d4f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo small {
+            font-size: 0.8rem;
+            color: #9aa2b9;
+            font-family: 'Inter', sans-serif;
+            background: none;
+            -webkit-background-clip: unset;
+        }
+
+        .nav-links a {
+            color: #ccd6f0;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover {
+            color: #e0bc8b;
+            border-bottom-color: #e0bc8b;
+        }
+
+        /* hero */
+        .hero {
+            padding: 90px 0 100px;
+            background: radial-gradient(ellipse at 30% 50%, #12161f, #07090e);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            max-width: 1000px;
+            margin: 0 auto 20px;
+            line-height: 1.2;
+        }
+        .hero-sub {
+            font-size: 1.3rem;
+            color: #dcb579;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto 32px;
+            color: #bdc3dc;
+            font-size: 1.05rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #d8a95c;
+            color: #0a0c10;
+            font-weight: 700;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+            margin: 6px;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d8a95c;
+            color: #d8a95c;
+        }
+        .btn-outline:hover {
+            background: #d8a95c;
+            color: #0a0c10;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #ca964b;
+        }
+
+        /* sections */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: #d8a95c;
+        }
+        .section-sub {
+            color: #9ea5c0;
+            margin-bottom: 48px;
+            max-width: 720px;
+        }
+
+        /* cards grid */
+        .grid-2, .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .card {
+            background: rgba(16, 20, 30, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 28px;
+            border: 1px solid rgba(216, 169, 92, 0.2);
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: rgba(216, 169, 92, 0.5);
+            transform: translateY(-4px);
+        }
+        .year-badge {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e0bc8b;
+            margin-bottom: 12px;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e0bc8b;
+            line-height: 1;
+        }
+
+        /* table styles */
+        .stats-table {
+            background: #0f131f;
+            border-radius: 28px;
+            padding: 20px;
+            border: 1px solid #293040;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid #202535;
+        }
+        th {
+            color: #e0bc8b;
+            font-weight: 600;
+        }
+
+        /* calculator */
+        .calc-box {
+            background: #0f131f;
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 600px;
+            margin: 30px auto 0;
+            border: 1px solid #2f384f;
+        }
+        .input-group {
+            margin: 20px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 40px;
+            background: #05080f;
+            border: 1px solid #37405a;
+            color: white;
+            font-size: 1rem;
+        }
+        .result-area {
+            background: #1a1f2c;
+            border-radius: 28px;
+            padding: 20px;
+            margin-top: 24px;
+            text-align: center;
+        }
+        .result-area span {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e0bc8b;
+        }
+        footer {
+            padding: 40px 0 32px;
+            text-align: center;
+            color: #6a7191;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 780px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links a {
+                margin-left: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav-bar">
+        <div class="logo">InsureChronicle <small>// защита + накопление</small></div>
+        <div class="nav-links">
+            <a href="#intro">Введение</a>
+            <a href="#historyWay">Хроника</a>
+            <a href="#functions">Функции</a>
+            <a href="#modernRussia">Современность</a>
+            <a href="#calculator">Калькулятор</a>
+            <a href="#team">Проект</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <h1>Страхование как способ<br> защиты и накопления</h1>
+            <div class="hero-sub">История и современность · от древних коллегий до ИСЖ</div>
+            <p>Междисциплинарный проект: история, английский язык, информационные технологии.<br>
+            Эволюция страхования в России: от общинной взаимопомощи, государственной монополии Госстраха до рыночных механизмов XXI века.</p>
+            <a href="#calculator" class="btn"><i class="fas fa-chart-line"></i> Калькулятор накоплений</a>
+            <a href="#historyWay" class="btn btn-outline">Путь через века</a>
+        </div>
+    </div>
+
+    <!-- Введение / цитата -->
+    <section id="intro">
+        <div class="container">
+            <h2 class="section-title">Введение</h2>
+            <div class="section-sub">Актуальность · хронологические рамки · историческая преемственность</div>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-scroll" style="font-size: 2rem; color: #e0bc8b; margin-bottom: 16px; display: inline-block;"></i>
+                    <h3 style="margin: 10px 0 12px;">От взаимопомощи к рыночному институту</h3>
+                    <p>Страхование возникло как форма коллективной защиты. В России — от «Русской Правды» (XI век) и общинной круговой поруки до развитого рынка XX–XXI вв. Изучение истории страхования позволяет понять социальную политику государства и роль накоплений.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-simple" style="font-size: 2rem; color: #e0bc8b; margin-bottom: 16px;"></i>
+                    <h3 style="margin: 10px 0 12px;">Цели и задачи проекта</h3>
+                    <p>Проанализировать процесс становления страхования в России с древнейших времён до наших дней, выделить функции защиты и накопления, показать цифровую эволюцию и современные инструменты (ИСЖ, НСЖ, ОСАГО, ОМС).</p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 24px; background: #10141f;">
+                <i class="fas fa-quote-left" style="color:#e0bc8b; margin-right: 8px;"></i> «Страхование — это не только компенсация ущерба, но и стратегия долгосрочных накоплений, социальная стабильность и преемственность традиций взаимопомощи».
+            </div>
+        </div>
+    </section>
+
+    <!-- ИСТОРИЧЕСКАЯ ХРОНИКА (древность, империя, СССР, 1990-е) -->
+    <section id="historyWay">
+        <div class="container">
+            <h2 class="section-title">Историческая хроника страхования в России</h2>
+            <div class="section-sub">Вехи от Древней Руси до конца XX века</div>
+            <div class="timeline-grid">
+                <div class="card">
+                    <div class="year-badge">IX–XI вв.</div>
+                    <h3>Общинная взаимопомощь · Русская Правда</h3>
+                    <p>Круговая порука, коллективная ответственность общины — прообраз страховых отношений. «Русская Правда» фиксирует нормы возмещения ущерба.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">1786 г.</div>
+                    <h3>Страховая экспедиция</h3>
+                    <p>При Государственном ассигнационном банке — страхование каменных строений от пожаров. Первый опыт государственной организации страхования в России.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">1827 г.</div>
+                    <h3>Российское страховое от огня общество</h3>
+                    <p>Указ Николая I, первое частное акционерное общество. Дивиденды до 40–50% годовых. Развитие имущественного страхования.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">1912 г.</div>
+                    <h3>Рабочее страхование</h3>
+                    <p>Законы о страховании рабочих от болезней и несчастных случаев. Формирование социального страхования в Российской империи.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">1918–1921</div>
+                    <h3>Государственная монополия</h3>
+                    <p>Декрет «О государственном страховании» (1918). В 1921 создан Госстрах РСФСР. Централизация, обязательное окладное страхование.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">1956 г.</div>
+                    <h3>Закон «О государственных пенсиях»</h3>
+                    <p>Единая пенсионная система. Стирание накопительного характера, распределительный механизм. Социальное обеспечение от государства.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">1992 г.</div>
+                    <h3>Закон об организации страхового дела</h3>
+                    <p>Возрождение рыночного страхования, частные компании, отказ от монополии Госстраха.</p>
+                </div>
+                <div class="card">
+                    <div class="year-badge">2003 г.</div>
+                    <h3>Введение ОСАГО</h3>
+                    <p>Федеральный закон №40-ФЗ. Массовое обязательное страхование автогражданской ответственности. >40 млн полисов ежегодно.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Функции страхования: защита, накопление, социальная -->
+    <section id="functions">
+        <div class="container">
+            <h2 class="section-title">Ключевые функции страхования</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-shield-hart" style="font-size: 2rem; color:#e0bc8b"></i>
+                    <h3>Защитная (рисковая)</h3>
+                    <p>Компенсация ущерба при пожарах, ДТП, болезнях, потере кормильца. Главная историческая миссия — снижение разрушительных последствий для семей и бизнеса.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-piggy-bank" style="font-size: 2rem; color:#e0bc8b"></i>
+                    <h3>Накопительная</h3>
+                    <p>Страхование жизни (НСЖ, ИСЖ) позволяют формировать капитал к пенсии или важному событию. Инвестиционный доход + налоговая льгота (ст. 213 НК РФ).</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-holding-heart" style="font-size: 2rem; color:#e0bc8b"></i>
+                    <h3>Социальная</h3>
+                    <p>ОМС, социальное страхование, выплаты по временной нетрудоспособности. Сглаживание неравенства, доступ к медицине и пенсионное обеспечение.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line" style="font-size: 2rem; color:#e0bc8b"></i>
+                    <h3>Инвестиционная</h3>
+                    <p>Страховые резервы (более 2 трлн руб.) размещаются в облигациях, депозитах, ценных бумагах — источник долгосрочных инвестиций экономики.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СОВРЕМЕННОСТЬ: статистика, ОСАГО, ОМС, страхование жизни -->
+    <section id="modernRussia">
+        <div class="container">
+            <h2 class="section-title">Страхование в современной России (2000–2020-е)</h2>
+            <div class="section-sub">Рост премий, концентрация рынка, цифровая трансформация</div>
+            <div class="stats-table">
+                <table>
+                    <thead>
+                        <tr><th>Показатель</th><th>Значение</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Совокупные страховые премии (2020)</td><td>≈ 1,6 трлн руб.</td></tr>
+                        <tr><td>Доля страхования жизни в структуре</td><td>30–35% (ИСЖ и НСЖ)</td></tr>
+                        <tr><td>Количество договоров ОСАГО в год</td><td>> 40 млн</td></tr>
+                        <tr><td>Объём финансирования ОМС (2019–2020)</td><td>> 2 трлн руб.</td></tr>
+                        <tr><td>Доля топ-10 страховых компаний</td><td>> 70% рынка</td></tr>
+                        <tr><td>Страховые резервы (2020)</td><td>более 2 трлн руб.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="card">
+                    <h3><i class="fas fa-car"></i> ОСАГО</h3>
+                    <p>Введено с 2003 г. Страховые премии ~220–230 млрд руб. ежегодно, коэффициент выплат ~70–75%. Несмотря на критику, обеспечивает базовую защиту.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-heartbeat"></i> ОМС и ДМС</h3>
+                    <p>ОМС охватывает 100% населения, ДМС (корпоративный сегмент) ≈ 150–170 млрд руб. Пандемия COVID-19 усилила роль медицинского страхования.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-hand-holding-usd"></i> Накопительное страхование жизни</h3>
+                    <p>По итогам 2018–2019 гг. премии по страхованию жизни превысили 400 млрд руб. Налоговые вычеты (социальный вычет до 120 тыс. руб.) стимулируют накопления.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-chart-pie"></i> Концентрация и ЦБ РФ</h3>
+                    <p>С 2013 года регулятор — Банк России. Количество страховщиков сократилось с ~2000 (1996) до ~180–200 (2020), что повысило надёжность.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР НАКОПЛЕНИЙ (ИСЖ/НСЖ) -->
+    <section id="calculator">
+        <div class="container">
+            <h2 class="section-title">Калькулятор накоплений по страхованию жизни</h2>
+            <div class="section-sub">Моделирование будущего капитала по программе накопительного страхования (сложный процент + ежегодные взносы).</div>
+            <div class="calc-box">
+                <div class="input-group">
+                    <label><i class="fas fa-ruble-sign"></i> Ежегодный взнос (₽)</label>
+                    <input type="number" id="annual" value="120000" step="5000">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-calendar-alt"></i> Срок накопления (лет)</label>
+                    <input type="number" id="years" value="15" step="1">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-percent"></i> Ожидаемая доходность (% годовых)</label>
+                    <input type="number" id="rate" value="5.0" step="0.5">
+                </div>
+                <button class="btn" id="calcBtnInvest" style="width:100%;">Рассчитать итоговый капитал</button>
+                <div class="result-area" id="resultBlock">
+                    Итоговая сумма через <span id="displayYears">15</span> лет: <br> <span id="finalValue">0</span> ₽
+                </div>
+                <p style="font-size: 0.75rem; margin-top: 18px;">* Расчёт по формуле будущей стоимости аннуитета (с ежегодной капитализацией). Не гарантирует реальной доходности, пример основан на параметрах ИСЖ/НСЖ.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОМАНДА ПРОЕКТА и историческая преемственность -->
+    <section id="team">
+        <div class="container">
+            <h2 class="section-title">Междисциплинарный проект</h2>
+            <div class="section-sub">АГУ им. В.Н. Татищева · ДИТ-11, ДИТ-12 · История, английский, ИТ</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Исполнители</h3>
+                    <p>Рамзаев Ш.А., Савич Б.Р., Темурзиев И.И., Кандыкова А.Т., Омарова Х.Н.</p>
+                    <h3 style="margin-top: 20px;">Руководители</h3>
+                    <p>доцент Календр А.А., доцент Тюрин А.О., старший преподаватель Шведова С.В.</p>
+                </div>
+                <div class="card">
+                    <h3>Выводы и преемственность</h3>
+                    <p>Современное страхование РФ сочетает элементы дореволюционной рыночной модели и советской социальной направленности. Накопительная функция возродилась с 1990-х, достигнув сотен миллиардов рублей. Цифровые технологии (э-ОСАГО, телемедицина) — новый этап развития.</p>
+                    <p style="margin-top: 12px;"><i class="fas fa-book-open"></i> Источники: Закон №4015-1, архивные данные ЦБ РФ, труды Шахова В.В., Баранова А.В.</p>
+                </div>
+            </div>
+            <div class="quote-block" style="margin-top: 30px; text-align: center; background: #0f131f; padding: 28px; border-radius: 32px;">
+                <i class="fas fa-university"></i> Астрахань 2026 · «Страхование как способ защиты и накопления: история и современность»
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 | Междисциплинарный проект студентов АГУ | История, английский язык, информационные технологии</p>
+        <p style="margin-top: 12px;">Все материалы основаны на реферате и исторических источниках. Калькулятор носит демонстрационный характер.</p>
+    </div>
+</footer>
+
+<script>
+    function computeFuture() {
+        let annual = parseFloat(document.getElementById('annual').value);
+        let years = parseInt(document.getElementById('years').value);
+        let rate = parseFloat(document.getElementById('rate').value);
+        if (isNaN(annual)) annual = 100000;
+        if (isNaN(years)) years = 15;
+        if (isNaN(rate)) rate = 5;
+
+        let r = rate / 100;
+        let future = 0;
+        if (r === 0) {
+            future = annual * years;
+        } else {
+            future = annual * ((Math.pow(1 + r, years) - 1) / r);
+        }
+        document.getElementById('finalValue').innerHTML = Math.round(future).toLocaleString('ru-RU');
+        document.getElementById('displayYears').innerHTML = years;
+    }
+
+    document.getElementById('calcBtnInvest').addEventListener('click', computeFuture);
+    window.addEventListener('DOMContentLoaded', computeFuture);
+</script>
+</body>
+</html>
+```
